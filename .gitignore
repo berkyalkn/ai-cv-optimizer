@@ -1,0 +1,27 @@
+# --- Environment Files ---
+.env
+
+# --- Python Virtual Environments ---
+venv/
+env/
+.venv/
+.env/
+
+# --- Python Cache Files ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- IDE & Editor Folders ---
+.vscode/
+.idea/
+
+# --- Build & Distribution Artifacts ---
+build/
+dist/
+*.egg-info/
+
+# --- Testing Files ---
+.pytest_cache/
+htmlcov/
