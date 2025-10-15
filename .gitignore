@@ -25,3 +25,5 @@ dist/
 # --- Testing Files ---
 .pytest_cache/
 htmlcov/
+
+resume.md
