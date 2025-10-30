@@ -1,0 +1,96 @@
+job_analysis:
+  description: |
+    You will be provided with raw, scraped text from a job posting website in the '{job_description}' variable.
+    This text will contain irrelevant noise.
+
+    **CRITICAL FIRST STEP:** Your primary job is to identify and isolate the actual job description content, ignoring all boilerplate text.
+
+    **CRITICAL SECOND STEP:** From the isolated content, you must perform two actions:
+    1. Identify the **Company Name**.
+    2. Create a detailed analysis of the job posting.
+
+    Extract and summarize the key technical skills, preferred skills, experience level, core responsibilities, and soft skills.
+  expected_output: |
+    A JSON object with two keys: 'company_name' and 'analysis_summary'.
+    Example:
+    {
+      "company_name": "Türk Telekom",
+      "analysis_summary": "**Key Technical Skills:**\n- Python\n- RAG..."
+    }
+
+
+cv_analysis:
+  description: |
+    Carefully analyze the CV text provided in the '{cv_text}' variable.
+    From this text, extract and summarize the following information in separate sections:
+    1. The **Profile** summary.
+    2. All **Technical Skills**, grouped by their categories.
+    3. A list of **Projects** mentioned.
+    4. A summary of work **Experiences**.
+    5. A list of spoken **Languages**.
+  expected_output: |
+    A well-structured Markdown summary with clear headings for each extracted section.
+    **Profile Summary:**
+    - [The user's profile summary here]
+    
+    **Technical Skills:**
+    - Artificial Intelligence: [List of AI skills]
+    - Backend Development: [List of backend skills]
+    
+    **Projects:**
+    - [Project 1 Title]: [Brief project description]
+    - [Project 2 Title]: [Brief project description]
+    
+    **Experiences:**
+    - [Job Title] at [Company]: [Summary of responsibilities]
+    
+    **Languages:**
+    - [Language 1]: [Proficiency Level]
+
+
+company_research:
+  description: |
+    Your task is to research the company specified in the '{company_name}' variable.
+    Use your search tool to find and summarize the following information:
+    1. **Company Mission & Vision:** What is the company's stated purpose and long-term goal?
+    2. **Core Values:** What are the key principles that guide the company's work and culture?
+    3. **Recent News or Initiatives:** Find any recent major news, projects, or blog posts that
+    reveal the company's current priorities and tone.
+  expected_output: |
+    A concise report in Markdown format with three sections:
+    1. **Mission & Vision:** A summary of the company's purpose.
+    2. **Core Values:** A bulleted list of the company's key values.
+    3. **Cultural Insights:** A brief paragraph on the overall cultural feel based on recent activities.
+
+
+
+strategist:
+  description: |
+    Analyze and compare the following three documents to create a strategic improvement plan.
+
+    --- JOB DESCRIPTION ANALYSIS ---
+    {job_analysis_context}
+
+    --- CV ANALYSIS ---
+    {cv_analysis_context}
+
+    --- COMPANY CULTURE ANALYSIS ---
+    {company_research_context}
+
+    CRITICAL RULE: Your recommendations must only suggest re-framing or highlighting information
+    that is ALREADY PRESENT in the user's CV. DO NOT recommend adding skills the user does not have.
+  expected_output: "A detailed strategic report. Recommendations should now also mention how to adjust the CV's TONE to match the company's values (e.g., 'Use more innovative language as the company values creativity')."
+
+
+cv_rewrite:
+  description: |
+    Rewrite the user's CV based on the strategic improvement plan.
+    The original CV text is provided in the '{cv_text}' variable.
+
+    --- STRATEGIC IMPROVEMENT PLAN ---
+    {strategy_context}
+
+    CRITICAL RULE: Your final output must be 100% truthful and based ONLY on the information
+    from the original CV. Do not invent skills or experiences. Your job is to rephrase and
+    re-organize the existing content according to the strategic plan.
+  expected_output: "The full text of the newly optimized CV, formatted in Markdown. The content must be an honest representation of the user's original skills and experiences."
